@@ -1,0 +1,6 @@
+.errorForm{
+    border: 1px red solid;
+    background-color: lightcoral;
+    color: white;
+    font-weight: bold;
+}

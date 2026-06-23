@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Classificação de Nadadores</title>
+
+    <style>
+        .erro{
+            border: 2px solid red;
+        }
+
+        span{
+            color: red;
+        }
+    </style>
+
+</head>
+<body>
+
+<%
+    let erroValidacao = { idade: "" };
+    let msgErro = { idade: "" };
+
+    if(erros){
+
+        erros.errors.forEach(function(erro){
+
+            if(erro.path == "idade"){
+                erroValidacao.idade = "erro";
+                msgErro.idade = erro.msg;
+            }
+
+        });
+    }
+%>
+
+<h1>Classificação de Nadadores</h1>
+
+<form action="/classificar" method="post">
+
+    <label for="idade">Digite sua idade:</label><br>
+
+    <input
+        type="text"
+        name="idade"
+        id="idade"
+        value="<%= valores.idade %>"
+        class="<%= erroValidacao.idade %>"
+    >
+
+    <span><%= msgErro.idade %></span>
+
+    <br><br>
+
+    <button type="submit">
+        Classificar
+    </button>
+
+</form>
+
+<hr>
+
+<% if(resultado){ %>
+
+    <h2>Categoria: <%= resultado.categoria %></h2>
+
+<% } else { %>
+
+    <h2>Nenhuma classificação realizada.</h2>
+
+<% } %>
+
+</body>
+</html>
